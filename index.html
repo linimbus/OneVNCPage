@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneVNC — VNC 客户端 / 服务端 / Web 远程访问</title>
+<meta name="description" content="OneVNC：基于 .NET 10 + WPF 的远程桌面工具，集远程控制客户端、内置 VNC 服务端与浏览器 Web 门户于一体。">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-soft: #161b22;
+    --card: #1a2230;
+    --border: #2d3a4d;
+    --text: #e6edf3;
+    --text-dim: #9aa7b6;
+    --accent: #4f9cf9;
+    --accent-2: #38d39f;
+    --accent-3: #f7b955;
+    --code-bg: #10161f;
+    --radius: 14px;
+    --maxw: 1080px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,17,23,.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; gap: 28px;
+  }
+  .logo { font-weight: 700; font-size: 18px; color: var(--text); letter-spacing: .5px; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; }
+  .nav-links a { color: var(--text-dim); font-size: 14px; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 88px 0 64px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% -10%, rgba(79,156,249,.18), transparent),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(56,211,159,.10), transparent);
+  }
+  .hero h1 { font-size: 46px; font-weight: 800; letter-spacing: 1px; }
+  .hero h1 span { color: var(--accent); }
+  .hero .tagline {
+    margin-top: 14px; font-size: 18px; color: var(--text-dim); max-width: 720px; margin-inline: auto;
+  }
+  .badges { margin-top: 22px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; padding: 4px 14px; border-radius: 999px;
+    font-size: 13px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-dim);
+  }
+  .badge b { color: var(--text); font-weight: 600; }
+  .hero-actions { margin-top: 32px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 11px 26px; border-radius: 10px;
+    font-size: 15px; font-weight: 600;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); transition: .15s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #3d8bea; }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--bg-soft); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 56px 0; }
+  section:nth-of-type(even) { background: var(--bg-soft); }
+  .sec-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .sec-title::before { content: "# "; color: var(--accent); }
+  .sec-sub { color: var(--text-dim); margin-bottom: 32px; font-size: 15px; }
+
+  /* ---------- Pillars ---------- */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pillar {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 26px;
+  }
+  .pillar .icon { font-size: 30px; }
+  .pillar h3 { margin: 10px 0 8px; font-size: 18px; }
+  .pillar h3 em { font-style: normal; font-size: 12px; margin-left: 8px; padding: 2px 10px; border-radius: 999px; vertical-align: middle; }
+  .p-blue em  { background: rgba(79,156,249,.15);  color: var(--accent); }
+  .p-green em { background: rgba(56,211,159,.15);  color: var(--accent-2); }
+  .p-amber em { background: rgba(247,185,85,.15);  color: var(--accent-3); }
+  .pillar ul { list-style: none; margin-top: 6px; }
+  .pillar li { font-size: 14px; color: var(--text-dim); padding: 4px 0 4px 18px; position: relative; }
+  .pillar li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+  /* ---------- Feature grid ---------- */
+  .feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .feat {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px 24px;
+  }
+  .feat h3 { font-size: 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .feat h3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  .feat p { font-size: 14px; color: var(--text-dim); }
+
+  /* ---------- Code ---------- */
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px; overflow-x: auto;
+    font-size: 13.5px; line-height: 1.6;
+  }
+  code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; }
+  p code, li code, td code {
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 1px 6px; border-radius: 5px; font-size: 13px; color: var(--accent-2);
+  }
+
+  /* ---------- Table ---------- */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { color: var(--text-dim); font-weight: 600; background: var(--bg-soft); }
+  tr:last-child td { border-bottom: none; }
+
+  /* ---------- Tree ---------- */
+  .tree { color: var(--text-dim); }
+  .tree b { color: var(--accent-2); font-weight: 600; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0; text-align: center;
+    color: var(--text-dim); font-size: 13.5px;
+  }
+  footer .heart { color: var(--accent); }
+
+  @media (max-width: 820px) {
+    .pillars { grid-template-columns: 1fr; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 34px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">One<span>VNC</span></div>
+    <div class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#server">服务端 / Web</a>
+      <a href="#build">构建</a>
+      <a href="#ports">文件与端口</a>
+      <a href="#structure">项目结构</a>
+      <a href="https://github.com/linimbus/OneVNCPage" target="_blank">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <h1>One<span>VNC</span></h1>
+    <p class="tagline">基于 .NET 10 + WPF 的远程桌面工具 —— 远程控制客户端、内置 VNC 服务端与浏览器 Web 门户，三合一。</p>
+    <div class="badges">
+      <span class="badge">版本 <b>1.0.0</b></span>
+      <span class="badge"><b>Windows 10/11</b> x64</span>
+      <span class="badge">.NET <b>10</b> + WPF</span>
+      <span class="badge">单文件 <b>≈3.4 MB</b></span>
+      <span class="badge">无需 ASP.NET / FFmpeg</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#build">快速开始</a>
+      <a class="btn btn-ghost" href="https://github.com/linimbus/OneVNCPage" target="_blank">GitHub 仓库</a>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="container">
+    <h2 class="sec-title">三大核心能力</h2>
+    <p class="sec-sub">一个程序，覆盖从被控端到主控端再到浏览器访问的完整远程桌面链路。</p>
+    <div class="pillars">
+      <div class="pillar p-blue">
+        <div class="icon">🖥️</div>
+        <h3>远程控制客户端 <em>VNC Client</em></h3>
+        <ul>
+          <li>多服务器配置管理：增删改搜、TLS / 认证 / 证书策略</li>
+          <li>独立会话窗口、多会话标签、快速连接</li>
+          <li>断线自动重连（3 次指数退避，可配置）</li>
+          <li>剪贴板双向同步、只读 / 控制模式切换</li>
+          <li>画质与压缩实时可调、自适应分辨率</li>
+          <li>截图 PNG、录制 MP4（H.264）/ MJPEG AVI</li>
+          <li>全屏 + 抽屉式自动隐藏工具栏</li>
+        </ul>
+      </div>
+      <div class="pillar p-green">
+        <div class="icon">🛡️</div>
+        <h3>内置 VNC 服务端 <em>VNC Server</em></h3>
+        <ul>
+          <li>RFB 3.8，VncAuth / VeNCrypt TLS / Apple DH</li>
+          <li>ZRLE / Raw / Tight 编码，GDI 屏幕捕获</li>
+          <li>IP 白名单 / 黑名单（CIDR）、失败锁定</li>
+          <li>空闲超时断开、全局键鼠 / 剪贴板开关</li>
+          <li>在线客户端管理：断开、只读、拉黑</li>
+          <li>默认不启动，监听地址与端口自由配置</li>
+        </ul>
+      </div>
+      <div class="pillar p-amber">
+        <div class="icon">🌐</div>
+        <h3>浏览器 Web 门户 <em>Web Portal</em></h3>
+        <ul>
+          <li>基于 GenHTTP 11.5，纯 C# 无额外运行时</li>
+          <li>浏览器直接远程操作，用户名 + 密码登录</li>
+          <li>JPEG 质量与帧率可调，弱网自适应降级回升</li>
+          <li>移动端：单击 / 长按右键 / 双指缩放滚动</li>
+          <li>虚拟键盘、截图、全屏、剪贴板收发</li>
+          <li>深浅主题自动适配，中英文自动切换</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec-title">客户端亮点</h2>
+    <p class="sec-sub">会话体验与工程细节并重。</p>
+    <div class="feat-grid">
+      <div class="feat"><h3><span class="dot"></span>多服务器配置</h3><p>TLS（优先 / 必须 / 关闭）、认证（自动 / VNC 密码 / 用户名密码 / 无认证）、证书策略（严格 / 信任所有），密码 DPAPI 加密存储。</p></div>
+      <div class="feat"><h3><span class="dot"></span>会话窗口与标签</h3><p>独立任务栏窗口、自绘标题栏随主题换肤、主窗口多会话标签一键切换；再次连接同一配置直接激活已有窗口。</p></div>
+      <div class="feat"><h3><span class="dot"></span>断线自动重连</h3><p>意外断开后按 2 / 4 / 8 秒自动重试，覆盖层显示倒计时，可「立即重连」或「取消自动重连」，可在设置中关闭。</p></div>
+      <div class="feat"><h3><span class="dot"></span>快速连接</h3><p>输入 <code>host:port</code>（支持 IPv6、<code>vnc://</code>）回车即连，可勾选「同时保存为服务器配置」。</p></div>
+      <div class="feat"><h3><span class="dot"></span>工具栏与全屏</h3><p>图标化工具栏：画质、自适应分辨率、截图、录制、剪贴板同步、只读、全屏、断开；全屏下顶部悬停 0.5 秒抽屉滑出。</p></div>
+      <div class="feat"><h3><span class="dot"></span>状态栏与协议</h3><p>实时显示 IP / 分辨率 / 认证加密方式 / 时延；解码 Tight（含 JPEG / 调色板 / 渐变）、ZRLE、Hextile、Raw、CopyRect，支持 macOS Apple DH。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="server">
+  <div class="container">
+    <h2 class="sec-title">服务端与 Web 门户</h2>
+    <p class="sec-sub">被控端安全可控，浏览器随时随地接入。</p>
+    <div class="feat-grid">
+      <div class="feat"><h3><span class="dot"></span>灵活监听</h3><p>VNC 与 Web 各自设置监听 IP + 端口，支持任意地址（IPv4 + IPv6 双栈）、本地回环或指定网卡地址。默认 VNC <code>*:5900</code>、Web <code>*:6080</code>，默认均不启动。</p></div>
+      <div class="feat"><h3><span class="dot"></span>Web 启停规则</h3><p>开启 Web 时若 VNC 未运行则自动启动；运行中可单独关闭 Web（VNC 与已连接客户端不受影响）；关闭 VNC 服务端时 Web 同时关闭。</p></div>
+      <div class="feat"><h3><span class="dot"></span>访问控制</h3><p>IP 白名单 / 黑名单（IP / CIDR）、登录失败次数限制与临时锁定、空闲超时自动断开、全局允许键鼠 / 剪贴板开关。</p></div>
+      <div class="feat"><h3><span class="dot"></span>在线客户端管理</h3><p>实时显示已连接的 VNC / Web 客户端（地址、认证方式、连接时长、权限），支持单个断开、切换只读、拉黑 IP。</p></div>
+      <div class="feat"><h3><span class="dot"></span>视频编码</h3><p>编码模式（自动 Tight/JPEG 优先 / ZRLE / Raw）与 JPEG 质量（10–95）可配置，自动模式下按客户端能力压缩以降低带宽。</p></div>
+      <div class="feat"><h3><span class="dot"></span>弱网自适应</h3><p>Web 端 JPEG 画质（20–95）、最大宽度、帧率（1–30）可调；弱网逐步降低画质 / 帧率，网络恢复后自动回升，实时显示时延。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec-title">应用体验</h2>
+    <p class="sec-sub">常驻托盘、深浅换肤、中英双语。</p>
+    <div class="feat-grid">
+      <div class="feat"><h3><span class="dot"></span>托盘常驻</h3><p>关闭 / 最小化后常驻托盘不占任务栏，单实例运行；托盘右键 WPF 风格圆角菜单，VNC 服务端运行时图标带绿色小点。</p></div>
+      <div class="feat"><h3><span class="dot"></span>主题换肤</h3><p>跟随系统 / 浅色 / 深色三档，监听 Windows 主题变化实时切换；所有窗口、标题栏、托盘菜单同步换肤。</p></div>
+      <div class="feat"><h3><span class="dot"></span>中英双语</h3><p>简体中文 / English 即时切换无需重启，Web 门户按浏览器语言自动选择。</p></div>
+      <div class="feat"><h3><span class="dot"></span>运行日志</h3><p>按日期落盘（独立于数据目录），支持按日期 / 关键字搜索、删除当日、清空全部，默认保留 3 个月。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="container">
+    <h2 class="sec-title">运行要求与构建</h2>
+    <p class="sec-sub">Windows 10/11 x64 + .NET 10 Desktop Runtime（或 SDK）。无需 ASP.NET Core Runtime、无需 FFmpeg、无需额外 DLL。</p>
+    <pre><code># 一键构建：发布 + 打包 zip（版本取自 OneVNC.csproj，当前 1.0.0）
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+# 或
+build.cmd
+
+# 仅发布（不打包）
+dotnet publish OneVNC.csproj -p:PublishProfile=win-x64-single
+
+# 开发构建
+dotnet build OneVNC.slnx -c Debug</code></pre>
+    <p style="margin-top:16px; color: var(--text-dim); font-size: 14px;">
+      输出：<code>dist\OneVNC.exe</code>（单文件框架依赖，约 3.4 MB）与 <code>dist\OneVNC-v1.0.0-win-x64.zip</code>（约 1.4 MB）。
+      可选自包含发布（免运行时，约 84 MB）：<code>-p:SelfContained=true -p:EnableCompressionInSingleFile=true</code>。
+    </p>
+  </div>
+</section>
+
+<section id="ports">
+  <div class="container">
+    <h2 class="sec-title">文件与端口</h2>
+    <p class="sec-sub">配置、证书、日志与默认端口一览。</p>
+    <table>
+      <tr><th style="width:44%">路径 / 端口</th><th>说明</th></tr>
+      <tr><td><code>%AppData%\OneVNC\app.json</code></td><td>应用设置（数据目录、录制帧率、开机启动、剪贴板同步、自动重连、主题、语言）</td></tr>
+      <tr><td><code>%AppData%\OneVNC\server.json</code></td><td>服务端设置（密码 DPAPI 加密；含访问控制、编码模式与 JPEG 质量）</td></tr>
+      <tr><td><code>%AppData%\OneVNC\server-cert.pfx / .key</code></td><td>自签名 TLS 证书及 DPAPI 加密口令</td></tr>
+      <tr><td><code>%AppData%\OneVNC\logs\OneVNC-yyyyMMdd.log</code></td><td>每日运行日志（保留 3 个月）</td></tr>
+      <tr><td><code>%USERPROFILE%\OneVNC\</code>（默认数据目录）</td><td>截图 PNG 与录制视频（MP4 / 回退 AVI）</td></tr>
+      <tr><td>TCP <b>5900</b>（可改）</td><td>内置 VNC 服务端</td></tr>
+      <tr><td>TCP <b>6080</b>（可改）</td><td>内置 Web 服务（HTTP 或 HTTPS / WebSocket）</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="structure">
+  <div class="container">
+    <h2 class="sec-title">项目结构</h2>
+    <p class="sec-sub">模块划分清晰，客户端与服务端实现分离。</p>
+    <pre class="tree"><code>OneVNC.csproj / OneVNC.slnx   <b>.NET 10 WPF 工程</b>
+build.ps1 / build.cmd         <b>一键发布并打包 zip</b>
+MainWindow.xaml(.cs)          设置窗口：导航、远程控制、服务端、应用设置、运行日志
+Views/                        SessionWindow、ProfileDialog、QuickConnectDialog、AboutWindow
+Themes/                       Dark.xaml / Light.xaml 主题调色板（DynamicResource 换肤）
+Resources/                    Strings.zh-CN.json / Strings.en-US.json 内嵌多语言字典
+Services/                     AppLog、BindAddress、ServerSettings、AppSettings、Loc、ThemeService、录制、托盘等
+Vnc/                          <b>客户端 RFB 实现</b>
+Vnc/Server/                   <b>RFB 服务端、GenHTTP WebPortal、屏幕捕获、输入注入</b>
+Web/                          内嵌浏览器客户端（HTML / CSS / JS，浅色主题与中英文）
+Properties/PublishProfiles/   win-x64-single.pubxml（框架依赖单文件）</code></pre>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    OneVNC — 用<span class="heart"> ♥ </span>打造 · <a href="https://github.com/linimbus/OneVNCPage" target="_blank">GitHub</a> · v1.0.0
+  </div>
+</footer>
+
+</body>
+</html>
