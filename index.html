@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OneVNC — VNC 客户端 / 服务端 / Web 远程访问</title>
 <meta name="description" content="OneVNC：基于 .NET 10 + WPF 的远程桌面工具，集远程控制客户端、内置 VNC 服务端与浏览器 Web 门户于一体。">
+<link rel="icon" type="image/x-icon" href="Assets/OneVNC.ico">
 <style>
   :root {
     --bg: #0d1117;
@@ -43,7 +44,8 @@
     max-width: var(--maxw); margin: 0 auto; padding: 14px 24px;
     display: flex; align-items: center; gap: 28px;
   }
-  .logo { font-weight: 700; font-size: 18px; color: var(--text); letter-spacing: .5px; }
+  .logo { font-weight: 700; font-size: 18px; color: var(--text); letter-spacing: .5px; display: flex; align-items: center; gap: 8px; }
+  .logo img { width: 22px; height: 22px; }
   .logo span { color: var(--accent); }
   .nav-links { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; }
   .nav-links a { color: var(--text-dim); font-size: 14px; }
@@ -143,7 +145,7 @@
 
 <nav>
   <div class="nav-inner">
-    <div class="logo">One<span>VNC</span></div>
+    <div class="logo"><img src="Assets/OneVNC.ico" alt="OneVNC 图标">One<span>VNC</span></div>
     <div class="nav-links">
       <a href="#features">核心能力</a>
       <a href="#features-client">客户端</a>
