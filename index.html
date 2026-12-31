@@ -47,9 +47,16 @@
   .logo { font-weight: 700; font-size: 18px; color: var(--text); letter-spacing: .5px; display: flex; align-items: center; gap: 8px; }
   .logo img { width: 22px; height: 22px; }
   .logo span { color: var(--accent); }
-  .nav-links { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; }
+  .nav-links { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; align-items: center; }
   .nav-links a { color: var(--text-dim); font-size: 14px; }
   .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .lang-btn {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    color: var(--text-dim); font-size: 13px; font-weight: 600;
+    padding: 4px 12px; border-radius: 999px; cursor: pointer;
+    font-family: inherit; transition: .15s;
+  }
+  .lang-btn:hover { color: var(--accent); border-color: var(--accent); }
 
   /* ---------- Hero ---------- */
   .hero {
@@ -145,13 +152,14 @@
 
 <nav>
   <div class="nav-inner">
-    <div class="logo"><img src="Assets/OneVNC.ico" alt="OneVNC 图标">One<span>VNC</span></div>
+    <div class="logo"><img src="Assets/OneVNC.ico" alt="OneVNC">One<span>VNC</span></div>
     <div class="nav-links">
-      <a href="#features">核心能力</a>
-      <a href="#features-client">客户端</a>
-      <a href="#server">服务端 / Web</a>
-      <a href="#experience">应用体验</a>
-      <a href="https://github.com/linimbus/OneVNCPage/releases" target="_blank">下载</a>
+      <a href="#features" data-i18n="nav.features">核心能力</a>
+      <a href="#features-client" data-i18n="nav.client">客户端</a>
+      <a href="#server" data-i18n="nav.server">服务端 / Web</a>
+      <a href="#experience" data-i18n="nav.experience">应用体验</a>
+      <a href="https://github.com/linimbus/OneVNCPage/releases" target="_blank" data-i18n="nav.download">下载</a>
+      <button class="lang-btn" id="lang-btn" type="button">EN</button>
     </div>
   </div>
 </nav>
@@ -159,58 +167,58 @@
 <header class="hero">
   <div class="container">
     <h1>One<span>VNC</span></h1>
-    <p class="tagline">基于 .NET 10 + WPF 的远程桌面工具 —— 远程控制客户端、内置 VNC 服务端与浏览器 Web 门户，三合一。</p>
+    <p class="tagline" data-i18n="hero.tagline">基于 .NET 10 + WPF 的远程桌面工具 —— 远程控制客户端、内置 VNC 服务端与浏览器 Web 门户，三合一。</p>
     <div class="badges">
       <span class="badge"><b>Windows 10/11</b> x64</span>
       <span class="badge">.NET <b>10</b> + WPF</span>
     </div>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="https://github.com/linimbus/OneVNCPage/releases" target="_blank">⬇ 下载</a>
-      <a class="btn btn-ghost" href="#features">功能总览</a>
+      <a class="btn btn-primary" href="https://github.com/linimbus/OneVNCPage/releases" target="_blank" data-i18n="hero.download">⬇ 下载</a>
+      <a class="btn btn-ghost" href="#features" data-i18n="hero.overview">功能总览</a>
     </div>
   </div>
 </header>
 
 <section id="features">
   <div class="container">
-    <h2 class="sec-title">三大核心能力</h2>
-    <p class="sec-sub">一个程序，覆盖从被控端到主控端再到浏览器访问的完整远程桌面链路。</p>
+    <h2 class="sec-title" data-i18n="sec.features.title">三大核心能力</h2>
+    <p class="sec-sub" data-i18n="sec.features.sub">一个程序，覆盖从被控端到主控端再到浏览器访问的完整远程桌面链路。</p>
     <div class="pillars">
       <div class="pillar p-blue">
         <div class="icon">🖥️</div>
-        <h3>远程控制客户端 <em>VNC Client</em></h3>
+        <h3><span data-i18n="pillar.client.title">远程控制客户端</span> <em>VNC Client</em></h3>
         <ul>
-          <li>多服务器配置管理：增删改搜、TLS / 认证 / 证书策略</li>
-          <li>独立会话窗口、多会话标签、快速连接</li>
-          <li>断线自动重连（3 次指数退避，可配置）</li>
-          <li>剪贴板双向同步、只读 / 控制模式切换</li>
-          <li>画质与压缩实时可调、自适应分辨率</li>
-          <li>截图 PNG、录制 MP4（H.264）/ MJPEG AVI</li>
-          <li>全屏 + 抽屉式自动隐藏工具栏</li>
+          <li data-i18n="pillar.client.li1">多服务器配置管理：增删改搜、TLS / 认证 / 证书策略</li>
+          <li data-i18n="pillar.client.li2">独立会话窗口、多会话标签、快速连接</li>
+          <li data-i18n="pillar.client.li3">断线自动重连（3 次指数退避，可配置）</li>
+          <li data-i18n="pillar.client.li4">剪贴板双向同步、只读 / 控制模式切换</li>
+          <li data-i18n="pillar.client.li5">画质与压缩实时可调、自适应分辨率</li>
+          <li data-i18n="pillar.client.li6">截图 PNG、录制 MP4（H.264）/ MJPEG AVI</li>
+          <li data-i18n="pillar.client.li7">全屏 + 抽屉式自动隐藏工具栏</li>
         </ul>
       </div>
       <div class="pillar p-green">
         <div class="icon">🛡️</div>
-        <h3>内置 VNC 服务端 <em>VNC Server</em></h3>
+        <h3><span data-i18n="pillar.server.title">内置 VNC 服务端</span> <em>VNC Server</em></h3>
         <ul>
-          <li>RFB 3.8，VncAuth / VeNCrypt TLS / Apple DH</li>
-          <li>ZRLE / Raw / Tight 编码，GDI 屏幕捕获</li>
-          <li>IP 白名单 / 黑名单（CIDR）、失败锁定</li>
-          <li>空闲超时断开、全局键鼠 / 剪贴板开关</li>
-          <li>在线客户端管理：断开、只读、拉黑</li>
-          <li>默认不启动，监听地址与端口自由配置</li>
+          <li data-i18n="pillar.server.li1">RFB 3.8，VncAuth / VeNCrypt TLS / Apple DH</li>
+          <li data-i18n="pillar.server.li2">ZRLE / Raw / Tight 编码，GDI 屏幕捕获</li>
+          <li data-i18n="pillar.server.li3">IP 白名单 / 黑名单（CIDR）、失败锁定</li>
+          <li data-i18n="pillar.server.li4">空闲超时断开、全局键鼠 / 剪贴板开关</li>
+          <li data-i18n="pillar.server.li5">在线客户端管理：断开、只读、拉黑</li>
+          <li data-i18n="pillar.server.li6">默认不启动，监听地址与端口自由配置</li>
         </ul>
       </div>
       <div class="pillar p-amber">
         <div class="icon">🌐</div>
-        <h3>浏览器 Web 门户 <em>Web Portal</em></h3>
+        <h3><span data-i18n="pillar.web.title">浏览器 Web 门户</span> <em>Web Portal</em></h3>
         <ul>
-          <li>基于 GenHTTP 11.5，纯 C# 无额外运行时</li>
-          <li>浏览器直接远程操作，用户名 + 密码登录</li>
-          <li>JPEG 质量与帧率可调，弱网自适应降级回升</li>
-          <li>移动端：单击 / 长按右键 / 双指缩放滚动</li>
-          <li>虚拟键盘、截图、全屏、剪贴板收发</li>
-          <li>深浅主题自动适配，中英文自动切换</li>
+          <li data-i18n="pillar.web.li1">基于 GenHTTP 11.5，纯 C# 无额外运行时</li>
+          <li data-i18n="pillar.web.li2">浏览器直接远程操作，用户名 + 密码登录</li>
+          <li data-i18n="pillar.web.li3">JPEG 质量与帧率可调，弱网自适应降级回升</li>
+          <li data-i18n="pillar.web.li4">移动端：单击 / 长按右键 / 双指缩放滚动</li>
+          <li data-i18n="pillar.web.li5">虚拟键盘、截图、全屏、剪贴板收发</li>
+          <li data-i18n="pillar.web.li6">深浅主题自动适配，中英文自动切换</li>
         </ul>
       </div>
     </div>
@@ -219,55 +227,265 @@
 
 <section id="features-client">
   <div class="container">
-    <h2 class="sec-title">客户端亮点</h2>
-    <p class="sec-sub">会话体验与工程细节并重。</p>
+    <h2 class="sec-title" data-i18n="sec.client.title">客户端亮点</h2>
+    <p class="sec-sub" data-i18n="sec.client.sub">会话体验与工程细节并重。</p>
     <div class="feat-grid">
-      <div class="feat"><h3><span class="dot"></span>多服务器配置</h3><p>TLS（优先 / 必须 / 关闭）、认证（自动 / VNC 密码 / 用户名密码 / 无认证）、证书策略（严格 / 信任所有），密码 DPAPI 加密存储。</p></div>
-      <div class="feat"><h3><span class="dot"></span>会话窗口与标签</h3><p>独立任务栏窗口、自绘标题栏随主题换肤、主窗口多会话标签一键切换；再次连接同一配置直接激活已有窗口。</p></div>
-      <div class="feat"><h3><span class="dot"></span>断线自动重连</h3><p>意外断开后按 2 / 4 / 8 秒自动重试，覆盖层显示倒计时，可「立即重连」或「取消自动重连」，可在设置中关闭。</p></div>
-      <div class="feat"><h3><span class="dot"></span>快速连接</h3><p>输入 <code>host:port</code>（支持 IPv6、<code>vnc://</code>）回车即连，可勾选「同时保存为服务器配置」。</p></div>
-      <div class="feat"><h3><span class="dot"></span>工具栏与全屏</h3><p>图标化工具栏：画质、自适应分辨率、截图、录制、剪贴板同步、只读、全屏、断开；全屏下顶部悬停 0.5 秒抽屉滑出。</p></div>
-      <div class="feat"><h3><span class="dot"></span>状态栏与协议</h3><p>实时显示 IP / 分辨率 / 认证加密方式 / 时延；解码 Tight（含 JPEG / 调色板 / 渐变）、ZRLE、Hextile、Raw、CopyRect，支持 macOS Apple DH。</p></div>
-      <div class="feat"><h3><span class="dot"></span>截图与录制</h3><p>一键截图 PNG；录制默认 MP4（H.264），缺编码器回退 MJPEG AVI，帧率 1–30 fps 可调；完成后 Toast + 托盘通知，点击直达数据目录。</p></div>
-      <div class="feat"><h3><span class="dot"></span>控制 / 只读模式</h3><p>控制模式隐藏本机鼠标仅显示服务端鼠标；只读模式禁用全部键鼠、滚轮与快捷键，一键切换互不干扰。</p></div>
-      <div class="feat"><h3><span class="dot"></span>画质实时可调</h3><p>JPEG 质量 10–100、压缩级别 0–9 会话内实时生效；自适应分辨率一键适配窗口，弱网降带宽不卡画面。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="f1.t">多服务器配置</span></h3><p data-i18n="f1.p">TLS（优先 / 必须 / 关闭）、认证（自动 / VNC 密码 / 用户名密码 / 无认证）、证书策略（严格 / 信任所有），密码 DPAPI 加密存储。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="f2.t">会话窗口与标签</span></h3><p data-i18n="f2.p">独立任务栏窗口、自绘标题栏随主题换肤、主窗口多会话标签一键切换；再次连接同一配置直接激活已有窗口。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="f3.t">断线自动重连</span></h3><p data-i18n="f3.p">意外断开后按 2 / 4 / 8 秒自动重试，覆盖层显示倒计时，可「立即重连」或「取消自动重连」，可在设置中关闭。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="f4.t">快速连接</span></h3><p data-i18n-html="f4.p">输入 <code>host:port</code>（支持 IPv6、<code>vnc://</code>）回车即连，可勾选「同时保存为服务器配置」。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="f5.t">工具栏与全屏</span></h3><p data-i18n="f5.p">图标化工具栏：画质、自适应分辨率、截图、录制、剪贴板同步、只读、全屏、断开；全屏下顶部悬停 0.5 秒抽屉滑出。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="f6.t">状态栏与协议</span></h3><p data-i18n="f6.p">实时显示 IP / 分辨率 / 认证加密方式 / 时延；解码 Tight（含 JPEG / 调色板 / 渐变）、ZRLE、Hextile、Raw、CopyRect，支持 macOS Apple DH。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="f7.t">截图与录制</span></h3><p data-i18n="f7.p">一键截图 PNG；录制默认 MP4（H.264），缺编码器回退 MJPEG AVI，帧率 1–30 fps 可调；完成后 Toast + 托盘通知，点击直达数据目录。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="f8.t">控制 / 只读模式</span></h3><p data-i18n="f8.p">控制模式隐藏本机鼠标仅显示服务端鼠标；只读模式禁用全部键鼠、滚轮与快捷键，一键切换互不干扰。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="f9.t">画质实时可调</span></h3><p data-i18n="f9.p">JPEG 质量 10–100、压缩级别 0–9 会话内实时生效；自适应分辨率一键适配窗口，弱网降带宽不卡画面。</p></div>
     </div>
   </div>
 </section>
 
 <section id="server">
   <div class="container">
-    <h2 class="sec-title">服务端与 Web 门户</h2>
-    <p class="sec-sub">被控端安全可控，浏览器随时随地接入。</p>
+    <h2 class="sec-title" data-i18n="sec.server.title">服务端与 Web 门户</h2>
+    <p class="sec-sub" data-i18n="sec.server.sub">被控端安全可控，浏览器随时随地接入。</p>
     <div class="feat-grid">
-      <div class="feat"><h3><span class="dot"></span>灵活监听</h3><p>VNC 与 Web 各自设置监听 IP + 端口，支持任意地址（IPv4 + IPv6 双栈）、本地回环或指定网卡地址。默认 VNC <code>*:5900</code>、Web <code>*:6080</code>，默认均不启动。</p></div>
-      <div class="feat"><h3><span class="dot"></span>Web 启停规则</h3><p>开启 Web 时若 VNC 未运行则自动启动；运行中可单独关闭 Web（VNC 与已连接客户端不受影响）；关闭 VNC 服务端时 Web 同时关闭。</p></div>
-      <div class="feat"><h3><span class="dot"></span>访问控制</h3><p>IP 白名单 / 黑名单（IP / CIDR）、登录失败次数限制与临时锁定、空闲超时自动断开、全局允许键鼠 / 剪贴板开关。</p></div>
-      <div class="feat"><h3><span class="dot"></span>在线客户端管理</h3><p>实时显示已连接的 VNC / Web 客户端（地址、认证方式、连接时长、权限），支持单个断开、切换只读、拉黑 IP。</p></div>
-      <div class="feat"><h3><span class="dot"></span>视频编码</h3><p>编码模式（自动 Tight/JPEG 优先 / ZRLE / Raw）与 JPEG 质量（10–95）可配置，自动模式下按客户端能力压缩以降低带宽。</p></div>
-      <div class="feat"><h3><span class="dot"></span>弱网自适应</h3><p>Web 端 JPEG 画质（20–95）、最大宽度、帧率（1–30）可调；弱网逐步降低画质 / 帧率，网络恢复后自动回升，实时显示时延。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="s1.t">灵活监听</span></h3><p data-i18n-html="s1.p">VNC 与 Web 各自设置监听 IP + 端口，支持任意地址（IPv4 + IPv6 双栈）、本地回环或指定网卡地址。默认 VNC <code>*:5900</code>、Web <code>*:6080</code>，默认均不启动。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="s2.t">Web 启停规则</span></h3><p data-i18n="s2.p">开启 Web 时若 VNC 未运行则自动启动；运行中可单独关闭 Web（VNC 与已连接客户端不受影响）；关闭 VNC 服务端时 Web 同时关闭。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="s3.t">访问控制</span></h3><p data-i18n="s3.p">IP 白名单 / 黑名单（IP / CIDR）、登录失败次数限制与临时锁定、空闲超时自动断开、全局允许键鼠 / 剪贴板开关。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="s4.t">在线客户端管理</span></h3><p data-i18n="s4.p">实时显示已连接的 VNC / Web 客户端（地址、认证方式、连接时长、权限），支持单个断开、切换只读、拉黑 IP。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="s5.t">视频编码</span></h3><p data-i18n="s5.p">编码模式（自动 Tight/JPEG 优先 / ZRLE / Raw）与 JPEG 质量（10–95）可配置，自动模式下按客户端能力压缩以降低带宽。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="s6.t">弱网自适应</span></h3><p data-i18n="s6.p">Web 端 JPEG 画质（20–95）、最大宽度、帧率（1–30）可调；弱网逐步降低画质 / 帧率，网络恢复后自动回升，实时显示时延。</p></div>
     </div>
   </div>
 </section>
 
 <section id="experience">
   <div class="container">
-    <h2 class="sec-title">应用体验</h2>
-    <p class="sec-sub">常驻托盘、深浅换肤、中英双语。</p>
+    <h2 class="sec-title" data-i18n="sec.exp.title">应用体验</h2>
+    <p class="sec-sub" data-i18n="sec.exp.sub">常驻托盘、深浅换肤、中英双语。</p>
     <div class="feat-grid">
-      <div class="feat"><h3><span class="dot"></span>托盘常驻</h3><p>关闭 / 最小化后常驻托盘不占任务栏，单实例运行；托盘右键 WPF 风格圆角菜单，VNC 服务端运行时图标带绿色小点。</p></div>
-      <div class="feat"><h3><span class="dot"></span>主题换肤</h3><p>跟随系统 / 浅色 / 深色三档，监听 Windows 主题变化实时切换；所有窗口、标题栏、托盘菜单同步换肤。</p></div>
-      <div class="feat"><h3><span class="dot"></span>中英双语</h3><p>简体中文 / English 即时切换无需重启，Web 门户按浏览器语言自动选择。</p></div>
-      <div class="feat"><h3><span class="dot"></span>运行日志</h3><p>按日期落盘（独立于数据目录），支持按日期 / 关键字搜索、删除当日、清空全部，默认保留 3 个月。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="e1.t">托盘常驻</span></h3><p data-i18n="e1.p">关闭 / 最小化后常驻托盘不占任务栏，单实例运行；托盘右键 WPF 风格圆角菜单，VNC 服务端运行时图标带绿色小点。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="e2.t">主题换肤</span></h3><p data-i18n="e2.p">跟随系统 / 浅色 / 深色三档，监听 Windows 主题变化实时切换；所有窗口、标题栏、托盘菜单同步换肤。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="e3.t">中英双语</span></h3><p data-i18n="e3.p">简体中文 / English 即时切换无需重启，Web 门户按浏览器语言自动选择。</p></div>
+      <div class="feat"><h3><span class="dot"></span><span data-i18n="e4.t">运行日志</span></h3><p data-i18n="e4.p">按日期落盘（独立于数据目录），支持按日期 / 关键字搜索、删除当日、清空全部，默认保留 3 个月。</p></div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="container">
-    OneVNC — 用<span class="heart"> ♥ </span>打造 · <a href="https://github.com/linimbus/OneVNCPage/releases" target="_blank">下载</a>
+    OneVNC — <span data-i18n="footer.made">用</span><span class="heart"> ♥ </span><span data-i18n="footer.built">打造</span> · <a href="https://github.com/linimbus/OneVNCPage/releases" target="_blank" data-i18n="nav.download">下载</a>
   </div>
 </footer>
+
+<script>
+(function () {
+  var I18N = {
+    zh: {
+      "doc.title": "OneVNC — VNC 客户端 / 服务端 / Web 远程访问",
+      "nav.features": "核心能力",
+      "nav.client": "客户端",
+      "nav.server": "服务端 / Web",
+      "nav.experience": "应用体验",
+      "nav.download": "下载",
+      "hero.tagline": "基于 .NET 10 + WPF 的远程桌面工具 —— 远程控制客户端、内置 VNC 服务端与浏览器 Web 门户，三合一。",
+      "hero.download": "⬇ 下载",
+      "hero.overview": "功能总览",
+      "sec.features.title": "三大核心能力",
+      "sec.features.sub": "一个程序，覆盖从被控端到主控端再到浏览器访问的完整远程桌面链路。",
+      "pillar.client.title": "远程控制客户端",
+      "pillar.client.li1": "多服务器配置管理：增删改搜、TLS / 认证 / 证书策略",
+      "pillar.client.li2": "独立会话窗口、多会话标签、快速连接",
+      "pillar.client.li3": "断线自动重连（3 次指数退避，可配置）",
+      "pillar.client.li4": "剪贴板双向同步、只读 / 控制模式切换",
+      "pillar.client.li5": "画质与压缩实时可调、自适应分辨率",
+      "pillar.client.li6": "截图 PNG、录制 MP4（H.264）/ MJPEG AVI",
+      "pillar.client.li7": "全屏 + 抽屉式自动隐藏工具栏",
+      "pillar.server.title": "内置 VNC 服务端",
+      "pillar.server.li1": "RFB 3.8，VncAuth / VeNCrypt TLS / Apple DH",
+      "pillar.server.li2": "ZRLE / Raw / Tight 编码，GDI 屏幕捕获",
+      "pillar.server.li3": "IP 白名单 / 黑名单（CIDR）、失败锁定",
+      "pillar.server.li4": "空闲超时断开、全局键鼠 / 剪贴板开关",
+      "pillar.server.li5": "在线客户端管理：断开、只读、拉黑",
+      "pillar.server.li6": "默认不启动，监听地址与端口自由配置",
+      "pillar.web.title": "浏览器 Web 门户",
+      "pillar.web.li1": "基于 GenHTTP 11.5，纯 C# 无额外运行时",
+      "pillar.web.li2": "浏览器直接远程操作，用户名 + 密码登录",
+      "pillar.web.li3": "JPEG 质量与帧率可调，弱网自适应降级回升",
+      "pillar.web.li4": "移动端：单击 / 长按右键 / 双指缩放滚动",
+      "pillar.web.li5": "虚拟键盘、截图、全屏、剪贴板收发",
+      "pillar.web.li6": "深浅主题自动适配，中英文自动切换",
+      "sec.client.title": "客户端亮点",
+      "sec.client.sub": "会话体验与工程细节并重。",
+      "f1.t": "多服务器配置",
+      "f1.p": "TLS（优先 / 必须 / 关闭）、认证（自动 / VNC 密码 / 用户名密码 / 无认证）、证书策略（严格 / 信任所有），密码 DPAPI 加密存储。",
+      "f2.t": "会话窗口与标签",
+      "f2.p": "独立任务栏窗口、自绘标题栏随主题换肤、主窗口多会话标签一键切换；再次连接同一配置直接激活已有窗口。",
+      "f3.t": "断线自动重连",
+      "f3.p": "意外断开后按 2 / 4 / 8 秒自动重试，覆盖层显示倒计时，可「立即重连」或「取消自动重连」，可在设置中关闭。",
+      "f4.t": "快速连接",
+      "f4.p": "输入 <code>host:port</code>（支持 IPv6、<code>vnc://</code>）回车即连，可勾选「同时保存为服务器配置」。",
+      "f5.t": "工具栏与全屏",
+      "f5.p": "图标化工具栏：画质、自适应分辨率、截图、录制、剪贴板同步、只读、全屏、断开；全屏下顶部悬停 0.5 秒抽屉滑出。",
+      "f6.t": "状态栏与协议",
+      "f6.p": "实时显示 IP / 分辨率 / 认证加密方式 / 时延；解码 Tight（含 JPEG / 调色板 / 渐变）、ZRLE、Hextile、Raw、CopyRect，支持 macOS Apple DH。",
+      "f7.t": "截图与录制",
+      "f7.p": "一键截图 PNG；录制默认 MP4（H.264），缺编码器回退 MJPEG AVI，帧率 1–30 fps 可调；完成后 Toast + 托盘通知，点击直达数据目录。",
+      "f8.t": "控制 / 只读模式",
+      "f8.p": "控制模式隐藏本机鼠标仅显示服务端鼠标；只读模式禁用全部键鼠、滚轮与快捷键，一键切换互不干扰。",
+      "f9.t": "画质实时可调",
+      "f9.p": "JPEG 质量 10–100、压缩级别 0–9 会话内实时生效；自适应分辨率一键适配窗口，弱网降带宽不卡画面。",
+      "sec.server.title": "服务端与 Web 门户",
+      "sec.server.sub": "被控端安全可控，浏览器随时随地接入。",
+      "s1.t": "灵活监听",
+      "s1.p": "VNC 与 Web 各自设置监听 IP + 端口，支持任意地址（IPv4 + IPv6 双栈）、本地回环或指定网卡地址。默认 VNC <code>*:5900</code>、Web <code>*:6080</code>，默认均不启动。",
+      "s2.t": "Web 启停规则",
+      "s2.p": "开启 Web 时若 VNC 未运行则自动启动；运行中可单独关闭 Web（VNC 与已连接客户端不受影响）；关闭 VNC 服务端时 Web 同时关闭。",
+      "s3.t": "访问控制",
+      "s3.p": "IP 白名单 / 黑名单（IP / CIDR）、登录失败次数限制与临时锁定、空闲超时自动断开、全局允许键鼠 / 剪贴板开关。",
+      "s4.t": "在线客户端管理",
+      "s4.p": "实时显示已连接的 VNC / Web 客户端（地址、认证方式、连接时长、权限），支持单个断开、切换只读、拉黑 IP。",
+      "s5.t": "视频编码",
+      "s5.p": "编码模式（自动 Tight/JPEG 优先 / ZRLE / Raw）与 JPEG 质量（10–95）可配置，自动模式下按客户端能力压缩以降低带宽。",
+      "s6.t": "弱网自适应",
+      "s6.p": "Web 端 JPEG 画质（20–95）、最大宽度、帧率（1–30）可调；弱网逐步降低画质 / 帧率，网络恢复后自动回升，实时显示时延。",
+      "sec.exp.title": "应用体验",
+      "sec.exp.sub": "常驻托盘、深浅换肤、中英双语。",
+      "e1.t": "托盘常驻",
+      "e1.p": "关闭 / 最小化后常驻托盘不占任务栏，单实例运行；托盘右键 WPF 风格圆角菜单，VNC 服务端运行时图标带绿色小点。",
+      "e2.t": "主题换肤",
+      "e2.p": "跟随系统 / 浅色 / 深色三档，监听 Windows 主题变化实时切换；所有窗口、标题栏、托盘菜单同步换肤。",
+      "e3.t": "中英双语",
+      "e3.p": "简体中文 / English 即时切换无需重启，Web 门户按浏览器语言自动选择。",
+      "e4.t": "运行日志",
+      "e4.p": "按日期落盘（独立于数据目录），支持按日期 / 关键字搜索、删除当日、清空全部，默认保留 3 个月。",
+      "footer.made": "用",
+      "footer.built": "打造"
+    },
+    en: {
+      "doc.title": "OneVNC — VNC Client / Server / Web Remote Access",
+      "nav.features": "Features",
+      "nav.client": "Client",
+      "nav.server": "Server / Web",
+      "nav.experience": "Experience",
+      "nav.download": "Download",
+      "hero.tagline": "A remote desktop tool built on .NET 10 + WPF — VNC client, built-in VNC server, and browser-based web portal, all in one.",
+      "hero.download": "⬇ Download",
+      "hero.overview": "Overview",
+      "sec.features.title": "Three Core Capabilities",
+      "sec.features.sub": "One program covering the complete remote desktop chain — from the controlled machine to the controller to browser access.",
+      "pillar.client.title": "VNC Client",
+      "pillar.client.li1": "Multi-server profile management: add/edit/delete/search, TLS / auth / certificate policies",
+      "pillar.client.li2": "Independent session windows, multi-session tabs, quick connect",
+      "pillar.client.li3": "Auto-reconnect on disconnect (3 retries, exponential backoff, configurable)",
+      "pillar.client.li4": "Two-way clipboard sync, read-only / control mode toggle",
+      "pillar.client.li5": "Real-time quality & compression tuning, adaptive resolution",
+      "pillar.client.li6": "PNG screenshots, MP4 (H.264) / MJPEG AVI recording",
+      "pillar.client.li7": "Fullscreen + auto-hiding drawer toolbar",
+      "pillar.server.title": "Built-in VNC Server",
+      "pillar.server.li1": "RFB 3.8, VncAuth / VeNCrypt TLS / Apple DH",
+      "pillar.server.li2": "ZRLE / Raw / Tight encodings, GDI screen capture",
+      "pillar.server.li3": "IP whitelist / blacklist (CIDR), failure lockout",
+      "pillar.server.li4": "Idle-timeout disconnect, global keyboard/mouse / clipboard switches",
+      "pillar.server.li5": "Online client management: disconnect, read-only, blacklist",
+      "pillar.server.li6": "Off by default; listen address and port fully configurable",
+      "pillar.web.title": "Browser Web Portal",
+      "pillar.web.li1": "Built on GenHTTP 11.5, pure C#, no extra runtime",
+      "pillar.web.li2": "Control remotely right in the browser, username + password login",
+      "pillar.web.li3": "Adjustable JPEG quality & frame rate, adaptive degradation and recovery on weak networks",
+      "pillar.web.li4": "Mobile: tap / long-press for right-click / pinch to zoom & scroll",
+      "pillar.web.li5": "Virtual keyboard, screenshot, fullscreen, clipboard send/receive",
+      "pillar.web.li6": "Automatic light/dark theme, automatic Chinese/English switching",
+      "sec.client.title": "Client Highlights",
+      "sec.client.sub": "Session experience meets engineering detail.",
+      "f1.t": "Multi-server Profiles",
+      "f1.p": "TLS (prefer / require / off), auth (auto / VNC password / username+password / none), certificate policy (strict / trust all); passwords stored DPAPI-encrypted.",
+      "f2.t": "Session Windows & Tabs",
+      "f2.p": "Independent taskbar windows, custom title bar that follows the theme, one-click multi-session tabs in the main window; reconnecting to the same profile activates the existing window.",
+      "f3.t": "Auto Reconnect",
+      "f3.p": "Automatic retries at 2 / 4 / 8 seconds after unexpected disconnects, with an overlay countdown — \"Reconnect now\" or \"Cancel auto-reconnect\"; can be disabled in settings.",
+      "f4.t": "Quick Connect",
+      "f4.p": "Type <code>host:port</code> (IPv6 and <code>vnc://</code> supported) and hit Enter; optionally save it as a server profile at the same time.",
+      "f5.t": "Toolbar & Fullscreen",
+      "f5.p": "Icon toolbar: quality, adaptive resolution, screenshot, recording, clipboard sync, read-only, fullscreen, disconnect; in fullscreen, hover the top edge for 0.5s to slide out the drawer.",
+      "f6.t": "Status Bar & Protocol",
+      "f6.p": "Live IP / resolution / auth & encryption / latency; decodes Tight (JPEG / palette / gradient), ZRLE, Hextile, Raw, CopyRect; supports macOS Apple DH.",
+      "f7.t": "Screenshot & Recording",
+      "f7.p": "One-click PNG screenshot; recording defaults to MP4 (H.264) and falls back to MJPEG AVI without an encoder, frame rate 1–30 fps; Toast + tray notification on completion, click to open the data folder.",
+      "f8.t": "Control / Read-only Mode",
+      "f8.p": "Control mode hides the local cursor and shows the server's; read-only mode disables all keyboard, mouse, wheel and shortcuts; toggle with one click without interference.",
+      "f9.t": "Real-time Quality Tuning",
+      "f9.p": "JPEG quality 10–100 and compression level 0–9 take effect live within the session; adaptive resolution fits the window in one click, and weak networks lower bandwidth without stutter.",
+      "sec.server.title": "Server & Web Portal",
+      "sec.server.sub": "Secure and controllable on the server side; connect from a browser anytime.",
+      "s1.t": "Flexible Listening",
+      "s1.p": "VNC and Web each set their own listen IP + port — any address (IPv4 + IPv6 dual stack), loopback, or a specific NIC. Defaults: VNC <code>*:5900</code>, Web <code>*:6080</code>, both off by default.",
+      "s2.t": "Web Start/Stop Rules",
+      "s2.p": "Starting Web auto-starts VNC if it is not running; Web can be stopped alone while running (VNC and connected clients are unaffected); stopping the VNC server stops Web as well.",
+      "s3.t": "Access Control",
+      "s3.p": "IP whitelist / blacklist (IP / CIDR), login failure limits with temporary lockout, idle-timeout auto-disconnect, global keyboard/mouse and clipboard switches.",
+      "s4.t": "Online Client Management",
+      "s4.p": "Live view of connected VNC / Web clients (address, auth method, duration, permissions); disconnect individually, switch to read-only, or blacklist an IP.",
+      "s5.t": "Video Encoding",
+      "s5.p": "Encoding mode (auto Tight/JPEG preferred / ZRLE / Raw) and JPEG quality (10–95) are configurable; auto mode compresses according to client capability to reduce bandwidth.",
+      "s6.t": "Weak-network Adaptation",
+      "s6.p": "Web-side JPEG quality (20–95), max width and frame rate (1–30) adjustable; quality/fps step down on weak networks and recover automatically, with live latency display.",
+      "sec.exp.title": "App Experience",
+      "sec.exp.sub": "Tray resident, light/dark theming, bilingual UI.",
+      "e1.t": "Tray Resident",
+      "e1.p": "Stays in the tray after close/minimize without occupying the taskbar; single instance; WPF-style rounded tray menu; a green dot on the icon while the VNC server is running.",
+      "e2.t": "Theme Skinning",
+      "e2.p": "System / light / dark; reacts to Windows theme changes in real time; all windows, title bars and tray menus reskin together.",
+      "e3.t": "Bilingual UI",
+      "e3.p": "Simplified Chinese / English instant switching without restart; the web portal picks its language by browser.",
+      "e4.t": "Run Logs",
+      "e4.p": "Daily log files (separate from the data directory), search by date / keyword, delete today's log, clear all; 3-month retention by default.",
+      "footer.made": "Made with",
+      "footer.built": ""
+    }
+  };
+
+  var KEY = "onevnc-lang";
+  var btn = document.getElementById("lang-btn");
+  var htmlEl = document.documentElement;
+
+  function current() {
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === "zh" || saved === "en") return saved;
+    return (navigator.language || "zh").toLowerCase().indexOf("zh") === 0 ? "zh" : "zh";
+  }
+
+  function apply(lang) {
+    var dict = I18N[lang];
+    document.title = dict["doc.title"];
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      meta.setAttribute("content", lang === "zh"
+        ? "OneVNC：基于 .NET 10 + WPF 的远程桌面工具，集远程控制客户端、内置 VNC 服务端与浏览器 Web 门户于一体。"
+        : "OneVNC: a .NET 10 + WPF remote desktop tool combining a VNC client, a built-in VNC server, and a browser-based web portal.");
+    }
+    htmlEl.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+
+    var nodes = document.querySelectorAll("[data-i18n],[data-i18n-html]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var key = el.getAttribute("data-i18n") || el.getAttribute("data-i18n-html");
+      var val = dict[key];
+      if (val === undefined) continue;
+      if (el.hasAttribute("data-i18n-html")) { el.innerHTML = val; }
+      else { el.textContent = val; }
+    }
+    btn.textContent = lang === "zh" ? "EN" : "中文";
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  btn.addEventListener("click", function () {
+    apply(htmlEl.getAttribute("lang") === "zh-CN" ? "en" : "zh");
+  });
+
+  apply(current());
+})();
+</script>
 
 </body>
 </html>
