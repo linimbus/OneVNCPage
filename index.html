@@ -124,16 +124,6 @@
     padding: 1px 6px; border-radius: 5px; font-size: 13px; color: var(--accent-2);
   }
 
-  /* ---------- Table ---------- */
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-  th { color: var(--text-dim); font-weight: 600; background: var(--bg-soft); }
-  tr:last-child td { border-bottom: none; }
-
-  /* ---------- Tree ---------- */
-  .tree { color: var(--text-dim); }
-  .tree b { color: var(--accent-2); font-weight: 600; }
-
   /* ---------- Footer ---------- */
   footer {
     border-top: 1px solid var(--border);
@@ -156,11 +146,10 @@
   <div class="nav-inner">
     <div class="logo">One<span>VNC</span></div>
     <div class="nav-links">
-      <a href="#features">功能</a>
+      <a href="#features">核心能力</a>
+      <a href="#features-client">客户端</a>
       <a href="#server">服务端 / Web</a>
-      <a href="#build">构建</a>
-      <a href="#ports">文件与端口</a>
-      <a href="#structure">项目结构</a>
+      <a href="#experience">应用体验</a>
       <a href="https://github.com/linimbus/OneVNCPage" target="_blank">GitHub</a>
     </div>
   </div>
@@ -178,7 +167,7 @@
       <span class="badge">无需 ASP.NET / FFmpeg</span>
     </div>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#build">快速开始</a>
+      <a class="btn btn-primary" href="#features">功能总览</a>
       <a class="btn btn-ghost" href="https://github.com/linimbus/OneVNCPage" target="_blank">GitHub 仓库</a>
     </div>
   </div>
@@ -230,7 +219,7 @@
   </div>
 </section>
 
-<section>
+<section id="features-client">
   <div class="container">
     <h2 class="sec-title">客户端亮点</h2>
     <p class="sec-sub">会话体验与工程细节并重。</p>
@@ -241,6 +230,9 @@
       <div class="feat"><h3><span class="dot"></span>快速连接</h3><p>输入 <code>host:port</code>（支持 IPv6、<code>vnc://</code>）回车即连，可勾选「同时保存为服务器配置」。</p></div>
       <div class="feat"><h3><span class="dot"></span>工具栏与全屏</h3><p>图标化工具栏：画质、自适应分辨率、截图、录制、剪贴板同步、只读、全屏、断开；全屏下顶部悬停 0.5 秒抽屉滑出。</p></div>
       <div class="feat"><h3><span class="dot"></span>状态栏与协议</h3><p>实时显示 IP / 分辨率 / 认证加密方式 / 时延；解码 Tight（含 JPEG / 调色板 / 渐变）、ZRLE、Hextile、Raw、CopyRect，支持 macOS Apple DH。</p></div>
+      <div class="feat"><h3><span class="dot"></span>截图与录制</h3><p>一键截图 PNG；录制默认 MP4（H.264），缺编码器回退 MJPEG AVI，帧率 1–30 fps 可调；完成后 Toast + 托盘通知，点击直达数据目录。</p></div>
+      <div class="feat"><h3><span class="dot"></span>控制 / 只读模式</h3><p>控制模式隐藏本机鼠标仅显示服务端鼠标；只读模式禁用全部键鼠、滚轮与快捷键，一键切换互不干扰。</p></div>
+      <div class="feat"><h3><span class="dot"></span>画质实时可调</h3><p>JPEG 质量 10–100、压缩级别 0–9 会话内实时生效；自适应分辨率一键适配窗口，弱网降带宽不卡画面。</p></div>
     </div>
   </div>
 </section>
@@ -260,7 +252,7 @@
   </div>
 </section>
 
-<section>
+<section id="experience">
   <div class="container">
     <h2 class="sec-title">应用体验</h2>
     <p class="sec-sub">常驻托盘、深浅换肤、中英双语。</p>
@@ -270,62 +262,6 @@
       <div class="feat"><h3><span class="dot"></span>中英双语</h3><p>简体中文 / English 即时切换无需重启，Web 门户按浏览器语言自动选择。</p></div>
       <div class="feat"><h3><span class="dot"></span>运行日志</h3><p>按日期落盘（独立于数据目录），支持按日期 / 关键字搜索、删除当日、清空全部，默认保留 3 个月。</p></div>
     </div>
-  </div>
-</section>
-
-<section id="build">
-  <div class="container">
-    <h2 class="sec-title">运行要求与构建</h2>
-    <p class="sec-sub">Windows 10/11 x64 + .NET 10 Desktop Runtime（或 SDK）。无需 ASP.NET Core Runtime、无需 FFmpeg、无需额外 DLL。</p>
-    <pre><code># 一键构建：发布 + 打包 zip（版本取自 OneVNC.csproj，当前 1.0.0）
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-# 或
-build.cmd
-
-# 仅发布（不打包）
-dotnet publish OneVNC.csproj -p:PublishProfile=win-x64-single
-
-# 开发构建
-dotnet build OneVNC.slnx -c Debug</code></pre>
-    <p style="margin-top:16px; color: var(--text-dim); font-size: 14px;">
-      输出：<code>dist\OneVNC.exe</code>（单文件框架依赖，约 3.4 MB）与 <code>dist\OneVNC-v1.0.0-win-x64.zip</code>（约 1.4 MB）。
-      可选自包含发布（免运行时，约 84 MB）：<code>-p:SelfContained=true -p:EnableCompressionInSingleFile=true</code>。
-    </p>
-  </div>
-</section>
-
-<section id="ports">
-  <div class="container">
-    <h2 class="sec-title">文件与端口</h2>
-    <p class="sec-sub">配置、证书、日志与默认端口一览。</p>
-    <table>
-      <tr><th style="width:44%">路径 / 端口</th><th>说明</th></tr>
-      <tr><td><code>%AppData%\OneVNC\app.json</code></td><td>应用设置（数据目录、录制帧率、开机启动、剪贴板同步、自动重连、主题、语言）</td></tr>
-      <tr><td><code>%AppData%\OneVNC\server.json</code></td><td>服务端设置（密码 DPAPI 加密；含访问控制、编码模式与 JPEG 质量）</td></tr>
-      <tr><td><code>%AppData%\OneVNC\server-cert.pfx / .key</code></td><td>自签名 TLS 证书及 DPAPI 加密口令</td></tr>
-      <tr><td><code>%AppData%\OneVNC\logs\OneVNC-yyyyMMdd.log</code></td><td>每日运行日志（保留 3 个月）</td></tr>
-      <tr><td><code>%USERPROFILE%\OneVNC\</code>（默认数据目录）</td><td>截图 PNG 与录制视频（MP4 / 回退 AVI）</td></tr>
-      <tr><td>TCP <b>5900</b>（可改）</td><td>内置 VNC 服务端</td></tr>
-      <tr><td>TCP <b>6080</b>（可改）</td><td>内置 Web 服务（HTTP 或 HTTPS / WebSocket）</td></tr>
-    </table>
-  </div>
-</section>
-
-<section id="structure">
-  <div class="container">
-    <h2 class="sec-title">项目结构</h2>
-    <p class="sec-sub">模块划分清晰，客户端与服务端实现分离。</p>
-    <pre class="tree"><code>OneVNC.csproj / OneVNC.slnx   <b>.NET 10 WPF 工程</b>
-build.ps1 / build.cmd         <b>一键发布并打包 zip</b>
-MainWindow.xaml(.cs)          设置窗口：导航、远程控制、服务端、应用设置、运行日志
-Views/                        SessionWindow、ProfileDialog、QuickConnectDialog、AboutWindow
-Themes/                       Dark.xaml / Light.xaml 主题调色板（DynamicResource 换肤）
-Resources/                    Strings.zh-CN.json / Strings.en-US.json 内嵌多语言字典
-Services/                     AppLog、BindAddress、ServerSettings、AppSettings、Loc、ThemeService、录制、托盘等
-Vnc/                          <b>客户端 RFB 实现</b>
-Vnc/Server/                   <b>RFB 服务端、GenHTTP WebPortal、屏幕捕获、输入注入</b>
-Web/                          内嵌浏览器客户端（HTML / CSS / JS，浅色主题与中英文）
-Properties/PublishProfiles/   win-x64-single.pubxml（框架依赖单文件）</code></pre>
   </div>
 </section>
 
